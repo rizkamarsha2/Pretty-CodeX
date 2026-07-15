@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+    <meta name="description" content="Pretty print your JSON, JavaScript, XML and CSS. Format, validate and convert code with ease.">
+    <meta name="author" content="PrettyCodeX">
+    <link rel="stylesheet" href="bootstrap-5.0.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="bootstrap-icons-1.5.0/bootstrap-icons.css" />
+    <link rel="stylesheet" href="codemirror-5.2.0/codemirror.min.css">
+    <link rel="stylesheet" href="codemirror-5.2.0/material.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <title>PrettyCodeX</title>
+    <style>
+      .brand-title { font-size: 1.2rem; font-weight: 700; color: #fff; letter-spacing: 1px; }
+      .navbar-brand-area { display: flex; align-items: center; gap: 8px; }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark bg-dark navbar-static-top navbar-expand pb-0" role="navigation">
+      <div class="container-fluid">
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="nav navbar-nav">
+              <li class="brand-title d-flex align-items-center gap-2">
+                <img src="icons/icon.png" height="24" style="border-radius:4px"/> PrettyCodeX
+              </li>
+            </ul>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div>
+        <div id="formatter" class="example large">
+            <div class="row">
+                <div class="col-6 left">
+                  <div class="form-group">
+                    <button data-placement="auto" data-bs-toggle="tooltip" id="clear" title="Clear text ..." class="btn btn-sm btn-danger btnPad"><i class="bi-x-lg"></i> Clear</button>
+                    <button data-placement="auto" data-bs-toggle="tooltip" id="paste" title="Paste from clipboard ..." class="btn btn-sm btn-danger btnPad"><i class="bi-clipboard-check"></i> Paste</button>
+                    <button data-placement="auto" data-bs-toggle="tooltip" id="append" title="Paste from clipboard and append..." class="btn btn-sm btn-danger btnPad"><i class="bi-clipboard-data"></i> Append</button>
+                    <label class="btn btn-sm btn-danger btn-file" data-bs-toggle="tooltip" title="Open a local Javascript/JSON file">
+                      <i class="bi-file-code"></i> Open File
+                      <input type="file" id="open-btn" accept="application/json,application/javascript,text/xml,text/plain" style="display: none;"/>
+                    </label>
+                    <div class="form-check form-check-inline align-middle convert-xml">
+                      <input type="checkbox" class="form-check-input" id="convertToXML" data-placement="auto" data-bs-toggle="tooltip" title="Convert JSON to XML...">
+                      <label class="form-check-label" for="convertToXML">Convert JSON to XML?</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 right">
+                  <div class="form-group">
+                    <button data-placement="right" data-bs-toggle="toggle" title="Expand/collapse result panel..." class="btn btn-sm btn-danger btnPad"><i class="bi-chevron-left"></i></button>
+                    <button data-placement="auto" data-bs-toggle="tooltip" id="copy" title="Copy formatted JSON/javascript to the clipboard..." class="btn btn-sm btn-danger btnPad"><i class="bi-clipboard-plus"></i> Copy</button>
+                    <button data-placement="auto" data-bs-toggle="tooltip" id="replace" title="Replace source with formatted content..." class="btn  btn-sm btn-danger btnPad "><i class="bi-clipboard-data"></i> Replace</button>
+                    <button data-placement="auto" data-bs-toggle="tooltip" title="Download to a local file" class="btn btn-sm btn-danger" id="download"><i class="bi-save2"></i> Download</button>
+                    
+                    <div class="button-row justify-content-center p-1">
+                      <div id="btnGroupContainer">
+                        <div role="group" id='spacing' aria-label="spacing"><label>Spacing: </label>
+                          <button type="button" class="btn btn-sm btn-dark spacing-button" value='2'>2 spaces</button>
+                          <button type="button" class="btn btn-sm btn-dark spacing-button" value='4'>4 spaces</button>
+                          <button type="button" class="btn btn-sm btn-dark spacing-button" value='1'>tabs</button>
+                        </div>
+                      </div>
+                    </div>
+                   </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 code-textarea left">
+                  <div class="form-group">
+                      <textarea class="form-control"  id="rawcode" placeholder="Type or paste your JSON, JS, XML here..."></textarea>
+                  </div>
+                </div>
+                <div class="col-6 code-textarea right">
+                  <div class="form-group">
+                      <textarea class="form-control http" id="convertedcode" placeholder="Your formatted code appears here..."></textarea>
+                  </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-danger font-weight-bold" id="messages"></div>
+            </div>
+            <p class="alert alert-success"><small><strong>Hint:</strong> Paste or open a file on the left panel. The formatted output appears on the right. Use the spacing buttons to choose indentation.</small></p>
+        </div>
+    </div>
+
+    <script src="jquery-3.5.1.min.js"></script>
+    <script type="text/javascript" src="bootstrap-5.0.1/js/bootstrap.bundle.min.js"></script>
+    <script src="xml-js.min.js"></script>
+    <script src="jsonlint.js"></script>
+
+    <script src="codemirror-5.2.0/codemirror.min.js"></script>
+    <script src="codemirror-5.2.0/javascript.min.js"></script>
+    <script src="codemirror-5.2.0/xml.js"></script>
+    <script src="codemirror-5.2.0/placeholder.js"></script>
+    <script src="beautify/beautify.min.js"></script>
+    <script src="beautify/beautify-html.js"></script>
+    <script src="beautify/beautify-css.min.js"></script>
+    <script src="beautify/mybeautify.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
